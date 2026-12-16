@@ -2,6 +2,10 @@
 
 Projeto de TCC: plataforma educacional para explorar livros, filmes, séries e documentários como repertório cultural para redações e vestibulares.
 
+## Acesse o projeto
+
+A versão hospedada está disponível em **[bibliote.ct.ws](https://bibliote.ct.ws)**. Abra o endereço no navegador para conhecer e testar o site.
+
 ## Funcionalidades
 
 - Catálogo com busca, filtros por mídia, tema e gênero e ordenação.
@@ -14,14 +18,11 @@ Projeto de TCC: plataforma educacional para explorar livros, filmes, séries e d
 
 PHP, MySQL/MariaDB, HTML, CSS e JavaScript.
 
-## Configuração local
+## Executar localmente (opcional)
 
-1. Use PHP com as extensões `mysqli` e `mbstring`, e MySQL ou MariaDB.
-2. Crie um banco de dados vazio e importe `Biblioteca_Virtual/biblioteca_virtual.sql`.
-3. Configure no ambiente do servidor as variáveis `BV_DB_HOST`, `BV_DB_USER`, `BV_DB_PASSWORD` e `BV_DB_NAME`. O arquivo `Biblioteca_Virtual/config.php` lê essas variáveis e não contém credenciais.
-4. Sirva a pasta do projeto por Apache/PHP e abra `index.html`.
+Para navegar pelo projeto, use o link acima; não é necessário instalar ou configurar nada. Quem quiser executar o código localmente precisa de PHP (com `mysqli` e `mbstring`) e MySQL/MariaDB, importar `Biblioteca_Virtual/biblioteca_virtual.sql` e definir as variáveis `BV_DB_HOST`, `BV_DB_USER`, `BV_DB_PASSWORD` e `BV_DB_NAME` no ambiente. Depois, sirva a pasta com Apache/PHP e abra `index.html`.
 
-O dump SQL contém o esquema e dados de catálogo, sem contas de demonstração. Cadastre uma conta pela própria aplicação para testar login e estante. Nunca coloque credenciais reais em arquivos versionados.
+O dump SQL inclui o esquema e os dados do catálogo, sem contas de demonstração. Para testar login e estante, cadastre uma conta no próprio site. Não coloque credenciais reais em arquivos versionados.
 
 ## Estrutura
 
