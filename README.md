@@ -4,7 +4,7 @@ Projeto de TCC: plataforma educacional para explorar livros, filmes, séries e d
 
 ## Acesse o projeto
 
-A versão hospedada está disponível em **[bibliote.ct.ws](https://bibliote.ct.ws/)**. Abra o endereço no navegador para conhecer e testar o site.
+A versão hospedada está disponível em **[bibliote.ct.ws](https://bibliotec.ct.ws)**. Abra o endereço no navegador para conhecer e testar o site.
 
 ## Funcionalidades
 
