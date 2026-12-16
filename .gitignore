@@ -1,0 +1,15 @@
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+
+# Arquivos locais e temporários
+*.log
+*.tmp
+Biblioteca_Virtual/.vscode/
+Biblioteca_Virtual/appverifUI.dll
+
+# Mockups sem uso no site que incluem nomes ou perfis ilustrativos
+Biblioteca_Virtual/imagens/perfil.png
+Biblioteca_Virtual/imagens/designs/Perfil.png
+Biblioteca_Virtual/imagens/designs/Editar_Perfil.png

@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="../CSS/conta.css">
+</head>
+
+<body>
+
+
+
+    <h1 style="font-size: 80px;"> Login </h1>
+    <section>
+        <div id="aviso-form" class="alerta alerta-info" role="status" hidden></div>
+        <div id="alerta-form" class="alerta alerta-erro" role="alert" hidden></div>
+
+        <form action="form_login.php" method="post" data-form="login">
+
+            <input type="hidden" name="retorno" value="">
+
+            <label for="id_email">Email:</label>
+            <input type="email" name="email" id="id_email" autocomplete="email" maxlength="40" required>
+            <br>
+
+            <label for="id_senha">Senha:</label>
+            <input type="password" name="senha" id="id_senha" autocomplete="current-password" required>
+            <br>
+
+            <input type="submit" value="Entrar">
+
+        </form>
+
+        <div class="acoes-conta">
+            <p class="texto-apoio">Ainda não tem conta?</p>
+            <a class="botao-link botao-secundario" href="Cad.html" data-link-retorno>Cadastre-se</a>
+            <a class="botao-link botao-secundario" href="/index.html">Voltar ao menu</a>
+        </div>
+
+    </section>
+
+    <script src="formularios.js"></script>
+</body>
+
+</html>

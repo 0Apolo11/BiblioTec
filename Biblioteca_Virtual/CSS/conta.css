@@ -1,0 +1,322 @@
+/* =====================================================================
+   Biblioteca Virtual — Folha de estilo global
+   Paleta baseada no método 50% / 30% / 20%, usando o AZUL como cor principal:
+
+     50% — Cor dominante (fundo, base neutra)   -> tons de azul muito claro
+     30% — Cor secundária (estrutura, blocos)   -> azul médio (marca)
+     20% — Cor de destaque (ações, ênfase)      -> azul escuro / navy
+   ===================================================================== */
+
+:root {
+  /* 50% — dominante */
+  --azul-dominante: #eaf2fc;   /* fundo geral da página */
+  --azul-dominante-2: #f6faff; /* fundo de cartões/seções, um pouco mais claro */
+
+  /* 30% — secundária */
+  --azul-secundario: #2f6fed;   /* cabeçalhos, bordas, rótulos, links */
+  --azul-secundario-escuro: #2557bf;
+
+  /* 20% — destaque */
+  --azul-destaque: #0b2545;     /* botões, títulos principais, foco */
+  --azul-destaque-hover: #123a6b;
+
+  /* Neutros de apoio (usados dentro das faixas acima, não somam nova cor) */
+  --branco: #ffffff;
+  --texto: #1b2734;
+  --texto-suave: #4a5a6c;
+  --borda: #c9dbf5;
+  --erro: #c0392b;
+  --sucesso: #1e7e34;
+
+  --raio: 10px;
+  --sombra: 0 4px 14px rgba(11, 37, 69, 0.12);
+  --fonte: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+.principal {
+  text-align: center;
+}
+
+body {
+  font-family: var(--fonte);
+  color: var(--texto);
+  /* 50% — cor dominante cobrindo a maior área da tela */
+  background-color: var(--azul-dominante);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------------------------------------------------------------
+   Cabeçalho — parte da faixa dos 30% (cor secundária)
+--------------------------------------------------------------------- */
+header {
+  background-color: var(--azul-secundario);
+  color: var(--branco);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--sombra);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------
+   Título da aba / marca (quando não há <header>)
+--------------------------------------------------------------------- */
+body > h1 {
+  color: var(--azul-destaque);
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+/* ---------------------------------------------------------------------
+   Seções e formulários — cartões claros sobre o fundo dominante,
+   contornados pela cor secundária (30%)
+--------------------------------------------------------------------- */
+section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 1rem;
+}
+
+  
+form {
+  background-color: var(--azul-dominante-2);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 2rem 2.25rem;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* ---------------------------------------------------------------------
+   Rótulos e campos
+--------------------------------------------------------------------- */
+label {
+  font-weight: 600;
+  color: var(--azul-secundario-escuro);
+  margin-top: 0.85rem;
+  margin-bottom: 0.3rem;
+  display: inline-block;
+  font-size: 0.95rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background-color: var(--branco);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--azul-secundario);
+  box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.22);
+}
+
+input[readonly] {
+  background-color: var(--azul-dominante);
+  color: var(--texto-suave);
+}
+
+/* Quebras de linha antigas (<br>) dentro dos formulários ficam mais discretas */
+form br {
+  line-height: 0.4rem;
+}
+
+/* ---------------------------------------------------------------------
+   Botões — cor de destaque (20%), reservada para ações
+--------------------------------------------------------------------- */
+input[type="submit"],
+button {
+  margin-top: 1.5rem;
+  align-self: center;
+  background-color: var(--azul-destaque);
+  color: var(--branco);
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.8rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+input[type="submit"]:hover,
+button:hover {
+  background-color: var(--azul-destaque-hover);
+}
+
+input[type="submit"]:active,
+button:active {
+  transform: scale(0.98);
+}
+
+/* ---------------------------------------------------------------------
+   Mensagens de retorno (sucesso / erro / avisos gerados via PHP)
+--------------------------------------------------------------------- */
+section h2 {
+  color: var(--azul-destaque);
+  text-align: center;
+}
+
+section strong {
+  display: inline-block;
+  background-color: var(--azul-dominante-2);
+  border: 1px solid var(--azul-secundario);
+  color: var(--azul-destaque);
+  padding: 0.6rem 1rem;
+  border-radius: var(--raio);
+}
+
+/* ---------------------------------------------------------------------
+   Responsivo
+--------------------------------------------------------------------- */
+@media (max-width: 560px) {
+  form {
+    padding: 1.5rem 1.25rem;
+  }
+
+  header h1 {
+    font-size: 1.3rem;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Login e cadastro — avisos, erros de campo e ações secundárias
+--------------------------------------------------------------------- */
+.alerta {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid;
+  border-radius: var(--raio);
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.alerta[hidden] {
+  display: none;
+}
+
+.alerta-erro {
+  background-color: #fdecea;
+  border-color: var(--erro);
+  color: #8e2a1f;
+}
+
+.alerta-sucesso {
+  background-color: #e9f7ec;
+  border-color: var(--sucesso);
+  color: #14532d;
+}
+
+.alerta-info {
+  background-color: var(--azul-dominante-2);
+  border-color: var(--azul-secundario);
+  color: var(--azul-destaque);
+}
+
+.erro-campo {
+  margin: 0.3rem 0 0;
+  color: var(--erro);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.erro-campo::before {
+  content: "⚠ ";
+}
+
+input.campo-invalido,
+select.campo-invalido {
+  border-color: var(--erro);
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.15);
+}
+
+.dica-campo {
+  margin: 0.3rem 0 0;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.opcional {
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+.acoes-conta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 480px;
+  margin-top: 1.5rem;
+}
+
+.texto-apoio {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.botao-link {
+  display: inline-block;
+  padding: 0.7rem 1.8rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.botao-secundario {
+  background-color: var(--branco);
+  color: var(--azul-destaque);
+  border: 2px solid var(--azul-destaque);
+}
+
+.botao-secundario:hover,
+.botao-secundario:focus-visible {
+  background-color: var(--azul-destaque);
+  color: var(--branco);
+}
+
+.link-discreto {
+  color: var(--azul-secundario-escuro);
+  font-size: 0.95rem;
+}
+
+/* Aumento proporcional para as páginas que usam esta folha, marcado no body. */
+body.texto-ampliado { zoom: 1.147; }

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="../CSS/conta.css">
+</head>
+
+<body class="texto-ampliado">
+
+
+    <h1 style="font-size: 80px;"> Cadastro </h1>
+    <section>
+        <div id="aviso-form" class="alerta alerta-info" role="status" hidden></div>
+        <div id="alerta-form" class="alerta alerta-erro" role="alert" hidden></div>
+
+        <form action="form_cad.php" method="post" data-form="cadastro">
+
+            <input type="hidden" name="retorno" value="">
+
+            <label for="nome_cliente">Nome:</label>
+            <input type="text" name="nome_cliente" id="nome_cliente" autocomplete="name" maxlength="60" required>
+            <br>
+
+            <label for="Dt_nascimento">Data de Nascimento:</label>
+            <input type="date" name="Dt_nascimento" id="Dt_nascimento" autocomplete="bday" required>
+            <br>
+
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" autocomplete="email" maxlength="40" required>
+            <br>
+
+            <label for="senha">Senha:</label>
+            <input type="password" name="senha" id="senha" autocomplete="new-password" minlength="6" aria-describedby="dica-senha" required>
+            <p class="dica-campo" id="dica-senha">Use pelo menos 6 caracteres.</p>
+            <br>
+
+            <label for="sexo">Sexo: <span class="opcional">(opcional)</span></label>
+            <select name="sexo" id="sexo">
+                <option value="">Selecione</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Feminino">Feminino</option>
+                <option value="Outro">Outro</option>
+                <option value="Prefiro não dizer">Prefiro não dizer</option>
+            </select>
+            <br>
+
+            <label for="telefone">Telefone: <span class="opcional">(opcional)</span></label>
+            <input type="tel" name="telefone" id="telefone" autocomplete="tel" inputmode="tel" maxlength="19" placeholder="(11) 91234-5678">
+            <br>
+
+            <label for="CPF">CPF: <span class="opcional">(opcional)</span></label>
+            <input type="text" name="CPF" id="CPF" inputmode="numeric" maxlength="14" placeholder="000.000.000-00">
+            <br>
+
+            <input type="submit" value="Cadastrar">
+
+        </form>
+
+        <div class="acoes-conta">
+            <p class="texto-apoio">Já tem conta?</p>
+            <a class="botao-link botao-secundario" href="login.html" data-link-retorno>Entrar</a>
+            <a class="botao-link botao-secundario" href="/index.html">Voltar ao menu</a>
+        </div>
+
+    </section>
+
+    <script src="formularios.js?v=2"></script>
+</body>
+</html>
