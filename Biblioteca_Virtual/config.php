@@ -1,9 +1,9 @@
 <?php
 /* Configure estas variáveis no ambiente do servidor; nunca versione credenciais. */
-$servidor = getenv('BV_DB_HOST') ?: '';
-$usuario = getenv('BV_DB_USER') ?: '';
-$senha = getenv('BV_DB_PASSWORD') ?: '';
-$bdname = getenv('BV_DB_NAME') ?: '';
+$servidor = "sql112.infinityfree.com";
+$usuario = "if0_43593868";
+$senha = "Sm18730000";
+$bdname = "if0_43593868_biblioteca_virtual";
 
 if ($servidor === '' || $usuario === '' || $senha === '' || $bdname === '') {
     error_log('Configuração do banco de dados ausente. Defina BV_DB_HOST, BV_DB_USER, BV_DB_PASSWORD e BV_DB_NAME.');
